@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guray’s Hypertrophy Max</title>
+<style>
+:root{--bg:#0c1533;--card:#16224a;--line:#2a3a74;--tx:#f2f5ff;--mut:#9fb0e6;--ac:#6fa8ff;--ok:#4be0a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:26px;margin:4px 0 12px;letter-spacing:-.5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs button{flex:1;min-width:64px;padding:10px 6px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;font:600 14px inherit;font-family:inherit}
+.tabs button.on{background:var(--ac);color:#06122e;border-color:var(--ac)}
+.prog{height:6px;background:var(--card);border-radius:3px;margin:6px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ex.done{border-color:var(--ok)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:700;font-size:17px}
+.sp{color:var(--mut);font-size:14px;margin-top:2px}
+.tag{font-size:13px;font-weight:700;color:var(--ac);text-align:right;white-space:nowrap}
+.sets{display:flex;gap:8px;margin:12px 0 10px;align-items:center;flex-wrap:wrap}
+.sets button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--mut);font:700 15px inherit;font-family:inherit}
+.sets button.on{background:var(--ok);border-color:var(--ok);color:#04261a}
+.sets input{flex:1;min-width:110px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);padding:0 12px;font:16px inherit;font-family:inherit}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:15px;padding:4px 0}
+details ul{margin:8px 0;padding-left:20px;color:var(--tx)}
+details li{margin-bottom:5px}
+a{color:var(--ac)}
+.fg{display:flex;gap:10px;margin:8px 0}.fg div{flex:1;text-align:center;font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:6px}.fg svg{width:100%;height:120px;color:var(--tx)}.fn{font-size:12px;color:var(--mut);margin:0 0 6px}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:14px 0;font-size:15px}
+.rs{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;margin-top:4px}
+h2{font-size:18px;margin:26px 0 8px}
+.gl p{margin:6px 0;font-size:15px;color:var(--mut)}.gl b{color:var(--tx)}
+</style>
+</head>
+<body>
+<h1>Guray’s Hypertrophy Max</h1>
+<div class="tabs" id="tabs"></div>
+<div class="prog"><i id="bar"></i></div>
+<div id="list"></div>
+<div class="note"><b>Haftada 2 antrenmanın sonunda:</b><br>3x10 Cable Crunch<br>3x10 Standing Calf Raise</div>
+<button class="rs" id="rs">Bu günü sıfırla</button>
+<h2>Kısaltmalar</h2>
+<div class="gl">
+<p><b>RIR 1</b>: Seti bitirdiğinde bir tekrar daha yapabilecek gücün kalsın. <b>RIR 1-2</b>: bir ya da iki tekrar kalsın.</p>
+<p><b>Failure</b>: Form bozulmadan bir tekrar daha çıkaramayacağın noktaya kadar git.</p>
+<p><b>Süper set</b>: İki hareketi dinlenmeden arka arkaya yap, sonra dinlen.</p>
+<p><b>2x6-8</b>: 2 set, her sette 6 ile 8 tekrar. 8’i rahat geçersen ağırlığı artır.</p>
+</div>
+<script>
+var T={
+chest:["Sırtını ve kalçanı sabit tut, kürek kemiklerini geriye ve aşağı sık.","İterken dirsekler gövdeye yaklaşık 45° açıda olsun.","İnişi 2-3 saniyede kontrollü yap, ağırlığı sektirme.","Kollar tam uzanırken dirsekleri kilitleme."],
+smith:["Bankı hafif eğimli ayarla, bar üst göğsüne insin.","Kürek kemikleri geride, göğüs yukarıda kalsın.","Barı göğsüne kontrollü indir, kalçayı bankttan kaldırma."],
+fly:["Omuzları aşağıda ve geride tut, göğsü açık tut.","Kolları hafif bükük, hareketi göğüsle yap.","Ortada kolları birleştirirken göğsünü sık, geri açarken ağırlığı yavaş bırak."],
+shoulder:["Sırtını kürsüye yasla, karnını sık.","Dirsekler hafif önde, bilekler dirseğin üstünde.","Tepede kollar uzanırken omuzları kulağa çıkarma."],
+lat:["Kolları gövdeden uzağa değil, hafif öne açılı çek.","Dirsekleri yere doğru sür, kollar değil sırtla çek.","Gövdeyi hafif geriye yasla, sallanarak çekme.","Yukarı dönerken kolları tam uzat, kürek kemiklerini hissederek bırak."],
+row:["Göğsü pedlere yasla, omuzları öne düşürme.","Dirsekleri geriye sür, kürek kemiklerini birleştir.","Sonda 1 saniye sık, dönüşü kontrollü yap."],
+cable:["Sırtın düz, göğüs dik otur.","Dirsekleri geriye çek, kürek kemiklerini sık.","Beli sallayarak çekme, ağırlığı kontrollü bırak."],
+incurl:["Bankı eğimli yap, kollar aşağı sarksın.","Dirsekleri sabit tut, omuzu öne atma.","Kolu tam gerip kasını gererek başla, yavaş in."],
+curl:["Dirsekleri gövdene sabitle.","Sallanma, kasla kaldır, tepede sık.","İnişi yavaş yap, en altta kolu tam uzat."],
+hammer:["Dirsekler gövdeye sabit, avuç içleri birbirine baksın.","Sallanmadan kaldır.","Süper settir: ters bar curl’e dinlenmeden geç. Ters tutuşta bilekler düz kalsın."],
+leg:["Sırtını ve kalçanı yasla, kalçanın kalkmasına izin verme.","Ayakları platformun ortasında, omuz genişliğinde koy.","Dizler ayak uçlarıyla aynı yöne baksın, içe kapanmasın.","Diz kilitlenmeden dur, derin ama kontrollü in."],
+squat:["Ayakları barın biraz önüne koy, sırtın ve göğsün dik olsun.","Dizler ayak uçlarıyla aynı hizada gitsin.","Paralele ya da biraz altına kadar in, topuklardan it."],
+ext:["Sırtını yasla, diz ekseni makine ekseniyle aynı hizada olsun.","Tepede 1 saniye bekleyip quadriseps’i sık.","Aşağı inişi yavaş yap."],
+legcurl:["Kalçayı koltuğa bastır, pedi baldırın arkasına yerleştir.","Topukları kalçaya doğru çek, tepede sık.","Dönüşü kontrollü yap, ağırlığı bırakma."],
+rdl:["Bar bacaklara yakın in, kalçayı geriye it.","Dizler hafif bükük, sırt düz, bel kamburlaşmasın.","Hamstring gerilince dur, kalçayı öne iterek kalk.","Ağır giderken önce formu oturt."],
+tri:["Dirsekler gövdeye sabit.","Sadece ön kolu aşağı aç, tepede sık.","Omuzlar öne düşmesin, ağırlıkla sallanma."],
+ohtri:["Dirsekler kulağa yakın ve sabit.","Başın arkasından öne doğru uzat, tepede sık.","Beli yay yapma, karnı sık."],
+lat2:["Dirsek hafif bükük, kolu yana ve hafif öne kaldır.","Omuz seviyesine kadar çık, daha yukarı gerek yok.","Sallanma, küçük ağırlıkla temiz yap, inişi yavaş yap."],
+rear:["Göğsü pede yasla, kolları hafif bükük tut.","Dirsekleri arkaya aç, omuz arkası çalışsın.","Kürek kemiklerini aşırı sıkmadan, yavaş dön."]};
+var SE="40,20,40,34,40,60,66,60,66,86,",ST="50,14,50,28,50,56,50,72,50,90,",LE="36,20,38,34,40,60,66,60,66,86,";
+var P={chest:[SE,"30,46,46,40","62,38,82,38"],smith:["60,38,50,48,26,72,52,72,56,90,","46,58,52,44","55,32,58,20"],fly:[SE,"30,40,20,38","58,38,76,38"],shoulder:[SE,"34,46,44,30","44,20,46,4"],lat:[LE,"44,20,50,4","34,46,52,30"],row:[LE,"60,42,78,42","28,44,52,42"],curl:[ST,"52,44,54,60","52,44,62,26"],leg:["12,46,20,54,42,74,","60,56,76,66,30,62,44,66","66,64,90,50,30,62,44,66"],squat:["",ST+"46,40,56,30","42,30,42,44,36,70,60,68,52,90,46,52,56,42"],ext:["40,20,40,34,40,60,","66,60,62,88,46,50,56,58","66,60,94,62,46,50,56,58"],legcurl:["40,20,40,34,40,60,","66,60,94,62,46,50,56,58","66,60,56,86,46,50,56,58"],rdl:["",ST+"50,42,52,58","76,36,68,40,40,54,44,72,44,90,68,58,68,76"],tri:[ST,"50,46,62,36","50,46,52,64"],ohtri:[ST,"54,6,40,16","54,6,56,-8"],lat2:[ST,"50,45,50,60","62,30,76,28"],rear:["66,34,58,40,36,58,44,74,44,90,","60,56,60,72","50,50,40,56"]};
+var AL={smith:"smith",cable:"row",incurl:"curl",hammer:"curl"};
+function sv(a){var n=a.split(",").map(Number);function L(i,j){return'<line x1="'+n[i*2]+'" y1="'+n[i*2+1]+'" x2="'+n[j*2]+'" y2="'+n[j*2+1]+'"/>'}
+ return'<svg viewBox="0 -12 100 112"><line x1="0" y1="92" x2="100" y2="92" stroke="#2a3a74" stroke-width="2"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">'+L(1,2)+L(2,3)+L(3,4)+L(1,5)+L(5,6)+'<circle cx="'+n[0]+'" cy="'+n[1]+'" r="7"/></g><circle cx="'+n[12]+'" cy="'+n[13]+'" r="4" fill="#4be0a0"/></svg>'}
+function fig(k){var p=P[AL[k]||k];return'<div class="fg"><div>'+sv(p[0]+p[1])+'Başlangıç</div><div>'+sv(p[0]+p[2])+'Bitiş</div></div><p class="fn">Yan görünüm, basit çizim. Yeşil nokta eli (tutacağı) gösterir.</p>'}
+var D={
+"Pzt":[["Plate Loaded Chest Press",2,"5-6","RIR 1","chest"],["Smith Machine Low Incline Press",2,"5-6","RIR 1","smith"],["Chest Fly Machine",1,"6-8","Failure","fly"],["Shoulder Press Machine",2,"6-8","RIR 1","shoulder"],["Lateral Raise",3,"8-10","Failure","lat2"],["Triceps Pushdown",2,"6-8","Failure","tri"],["Overhead Rope Extension",2,"8-10","Failure","ohtri"]],
+"Salı":[["Lat Pulldown",2,"6-8","RIR 1 - Failure","lat"],["Plate Loaded Wide Grip Row",3,"6-8","RIR 1 - Failure","row"],["Cable Row",1,"8-10","Failure","cable"],["Incline Dumbbell Curl",2,"6-8","Failure","incurl"],["Cable Curl",2,"6-8","Failure","curl"],["Hammer Curl + Reverse Barbell Curl (süper set)",2,"8-10","Failure","hammer"]],
+"Çar":[["Leg Press",2,"6-8","RIR 1-2","leg"],["Smith Machine Squat",2,"6-8","RIR 1-2","squat"],["Leg Extension",2,"8-10","Failure","ext"],["Seated Leg Curl",3,"8-10","RIR 1","legcurl"]],
+"Cuma":[["Shoulder Press Machine",2,"6-8","RIR 1","shoulder"],["Lateral Raise",3,"8-10","Failure","lat2"],["Smith Machine Low Incline Press",2,"5-6","RIR 1","smith"],["Chest Fly Machine",2,"6-8","Failure","fly"],["Cable Rear Delt Fly",2,"8-10","Failure","rear"],["Triceps Pushdown",2,"6-8","Failure","tri"],["Overhead Rope Extension",2,"8-10","Failure","ohtri"]],
+"Cmt":[["Plate Loaded Wide Grip Row",3,"6-8","RIR 1 - Failure","row"],["Lat Pulldown",3,"6-8","RIR 1 - Failure","lat"],["Romanian Deadlift",2,"5-6","RIR 1-2","rdl"],["Cable Curl",2,"6-8","Failure","curl"],["Hammer Curl + Reverse Barbell Curl (süper set)",2,"8-10","Failure","hammer"],["Leg Extension",2,"6-8","Failure","ext"],["Seated Leg Curl",1,"8-10","Failure","legcurl"]]};
+var days=Object.keys(D),map={1:"Pzt",2:"Salı",3:"Çar",5:"Cuma",6:"Cmt"},st={},cur=map[new Date().getDay()]||"Pzt";
+try{st=JSON.parse(localStorage.getItem("ghm")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("ghm",JSON.stringify(st))}catch(e){}}
+function g(d,i){st[d]=st[d]||{};st[d][i]=st[d][i]||{s:[],w:""};return st[d][i]}
+function render(){
+ var t=document.getElementById("tabs");t.innerHTML="";
+ days.forEach(function(d){var b=document.createElement("button");b.textContent=d;if(d==cur)b.className="on";b.onclick=function(){cur=d;render()};t.appendChild(b)});
+ var L=document.getElementById("list");L.innerHTML="";var tot=0,dn=0;
+ D[cur].forEach(function(e,i){
+  var x=g(cur,i),c=document.createElement("div");tot+=e[1];
+  var ok=0;for(var k=0;k<e[1];k++)if(x.s[k])ok++;dn+=ok;
+  c.className="ex"+(ok==e[1]?" done":"");
+  c.innerHTML='<div class="top"><div><div class="nm"></div><div class="sp">'+e[1]+' set x '+e[2]+' tekrar</div></div><div class="tag">'+e[3]+'</div></div><div class="sets"></div>';
+  c.querySelector(".nm").textContent=e[0];
+  var s=c.querySelector(".sets");
+  for(let k=0;k<e[1];k++){var b=document.createElement("button");b.textContent=k+1;if(x.s[k])b.className="on";b.onclick=function(){x.s[k]=!x.s[k];save();render()};s.appendChild(b)}
+  var inp=document.createElement("input");inp.placeholder="Ağırlık (kg)";inp.value=x.w;inp.inputMode="decimal";inp.oninput=function(){x.w=inp.value;save()};s.appendChild(inp);
+  var dt=document.createElement("details"),q=encodeURIComponent(e[0].split(" (")[0].split(" + ")[0]+" nasıl yapılır form");
+  dt.innerHTML="<summary>Nasıl yapılır?</summary>"+fig(e[4])+"<ul>"+T[e[4]].map(function(z){return"<li>"+z+"</li>"}).join("")+'</ul><a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">Videosunu izle</a>';
+  c.appendChild(dt);L.appendChild(c)});
+ document.getElementById("bar").style.width=(tot?dn/tot*100:0)+"%";
+}
+var armed=false,r=document.getElementById("rs");
+r.onclick=function(){if(!armed){armed=true;r.textContent="Emin misin? Tekrar dokun";setTimeout(function(){armed=false;r.textContent="Bu günü sıfırla"},3000);return}
+ armed=false;r.textContent="Bu günü sıfırla";if(st[cur])Object.keys(st[cur]).forEach(function(k){st[cur][k].s=[]});save();render()};
+render();
+</script>
+</body>
+</html>
